@@ -7,6 +7,20 @@ infrastructure configuration and automated build
 execution using AWS, Ansible, Jenkins, Docker
 and GitHub webhooks.
 
+## Architecture Diagram
+
+![AWS CI/CD Architecture](./Automated%20AWS%20CI_CD%20Workflow.png)
+
+The architecture consists of three AWS EC2 instances:
+
+- Controller Node: Ansible, Java and Jenkins.
+- Test Node: Jenkins Agent, Java and Docker.
+- Production Node: Jenkins Agent, Java and Docker.
+
+Ansible automates server configuration, while GitHub
+webhooks trigger Jenkins build jobs automatically
+when changes are committed to the repository.
+
 ## Objectives
 
 - Automate server configuration using Ansible.
