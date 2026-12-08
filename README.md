@@ -97,6 +97,17 @@ verified source code updates on the test server.
 - Jenkins pipeline troubleshooting.
 - AWS infrastructure management.
 
+## Project Documentation
+
+| Component | Documentation |
+|---|---|
+| Ansible Inventory | [View File](ansible/inventory.ini) |
+| Ansible Playbook | [View Playbook](ansible/project.yaml) |
+| Controller Setup | [View Script](ansible/master.sh) |
+| Agent Setup | [View Script](ansible/slaves.sh) |
+| Jenkins Agent Configuration | [View Documentation](jenkins/agent-configuration.md) |
+| Jenkins Job Configuration | [View Documentation](jenkins/job-configuration.md) |
+
 ## Future Improvements
 
 - Automated application testing.
