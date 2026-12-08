@@ -88,6 +88,28 @@ verified source code updates on the test server.
 - Automated webhook-based build triggering.
 - Verified source code updates on the test node.
 
+## Implementation Screenshots
+
+### AWS EC2 Infrastructure
+
+![EC2 Instances](screenshots/ec2-instances.png)
+
+### Successful Ansible Playbook Execution
+
+![Ansible Execution](screenshots/ansible-execution.png)
+
+### Jenkins Controller-Agent Configuration
+
+![Jenkins Agents](screenshots/jenkins-agents.png)
+
+### Jenkins Build Execution
+
+![Jenkins Build](screenshots/jenkins-build-success.png)
+
+### GitHub Webhook Integration
+
+![GitHub Webhook](screenshots/github-webhook.png)
+
 ## Key Learnings
 
 - Infrastructure configuration management.
