@@ -10,7 +10,7 @@ echo "Updating package repositories..."
 apt-get update
 
 echo "Installing Java, Docker and Git..."
-apt-get install -y openjdk-21-jre docker.io git
+apt-get install -y openjdk-21-jre docker.io git curl
 
 echo "Starting and enabling Docker..."
 systemctl enable --now docker
