@@ -107,6 +107,7 @@ verified source code updates on the test server.
 | Agent Setup | [View Script](ansible/slaves.sh) |
 | Jenkins Agent Configuration | [View Documentation](jenkins/agent-configuration.md) |
 | Jenkins Job Configuration | [View Documentation](jenkins/job-configuration.md) |
+| GitHub Webhook Integration | [View Documentation](jenkins/webhook-configuration.md) |
 
 ## Future Improvements
 
