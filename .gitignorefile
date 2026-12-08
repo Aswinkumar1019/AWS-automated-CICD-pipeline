@@ -1,0 +1,41 @@
+# SSH keys and certificates
+*.pem
+*.key
+id_rsa
+id_ed25519
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+credentials.json
+secrets.yml
+secrets.yaml
+
+# Local Ansible configuration
+ansible/inventory.local.ini
+*.retry
+.vault_pass
+
+# Jenkins temporary files
+workspace/
+builds/
+jenkins_home/
+
+# Log files
+*.log
+
+# Editor configuration
+.vscode/
+.idea/
+*.swp
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Terraform files for future implementation
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
