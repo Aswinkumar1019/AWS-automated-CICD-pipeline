@@ -109,6 +109,8 @@ verified source code updates on the test server.
 | Jenkins Job Configuration | [View Documentation](jenkins/job-configuration.md) |
 | GitHub Webhook Integration | [View Documentation](jenkins/webhook-configuration.md) |
 | Jenkins CI/CD Pipeline | [View Jenkinsfile](jenkins/Jenkinsfile) |
+| Sample Web Application | [View HTML](application/index.html) |
+| Docker Configuration | [View Dockerfile](application/Dockerfile) |
 
 ## Future Improvements
 
