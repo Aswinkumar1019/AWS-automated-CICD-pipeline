@@ -1,2 +1,93 @@
-# AWS-automated-CICD-pipeline
-Automated CI/CD workflow on AWS using Ansible, Jenkins, Docker, GitHub webhooks and distributed test and production agents.
+# Automated CI/CD Workflow on AWS
+
+## Project Overview
+
+A hands-on DevOps capstone project demonstrating
+infrastructure configuration and automated build
+execution using AWS, Ansible, Jenkins, Docker
+and GitHub webhooks.
+
+## Objectives
+
+- Automate server configuration using Ansible.
+- Configure distributed Jenkins architecture.
+- Establish test and production environments.
+- Automate build execution using GitHub webhooks.
+- Implement Git branching workflows.
+- Explore Jenkins pipeline automation.
+
+## Technologies Used
+
+- AWS EC2
+- Ubuntu Linux
+- Ansible
+- Jenkins
+- Docker
+- Git and GitHub
+- Bash Scripting
+
+## Infrastructure Architecture
+
+| Server | Components |
+|---|---|
+| Controller Node | Ansible, Java, Jenkins |
+| Test Node | Java, Docker, Jenkins Agent |
+| Production Node | Java, Docker, Jenkins Agent |
+
+## Implementation Workflow
+
+### Phase 1 - Infrastructure Setup
+
+Provisioned three AWS EC2 instances for
+controller, test and production environments.
+
+### Phase 2 - Configuration Management
+
+Installed Ansible and created playbooks and
+shell scripts for automated package installation.
+
+### Phase 3 - Jenkins Configuration
+
+Configured a Jenkins controller and separate
+test and production agents.
+
+### Phase 4 - Source Code Management
+
+Configured the GitHub repository with master
+and develop branches.
+
+### Phase 5 - Build Automation
+
+Created multiple Jenkins jobs and configured
+GitHub webhooks for automated build triggering.
+
+### Phase 6 - Pipeline Implementation
+
+Explored Jenkins pipeline execution and
+verified source code updates on the test server.
+
+## Results
+
+- Successful Ansible playbook execution.
+- Zero failed and unreachable Ansible hosts.
+- Distributed Jenkins agent configuration.
+- Automated webhook-based build triggering.
+- Verified source code updates on the test node.
+
+## Key Learnings
+
+- Infrastructure configuration management.
+- Distributed Jenkins architecture.
+- Git branching strategies.
+- Webhook-based automation.
+- Jenkins pipeline troubleshooting.
+- AWS infrastructure management.
+
+## Future Improvements
+
+- Automated application testing.
+- Production deployment validation.
+- Manual deployment approval.
+- Automated rollback.
+- Terraform-based infrastructure provisioning.
+- Secure credentials management.
