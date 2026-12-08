@@ -1,0 +1,103 @@
+pipeline {
+    agent {
+        label 'test'
+    }
+
+    options {
+        skipDefaultCheckout()
+        disableConcurrentBuilds()
+        timeout(time: 15, unit: 'MINUTES')
+    }
+
+    environment {
+        IMAGE_NAME = 'devops-webapp'
+        CONTAINER_NAME = 'devops-test-app'
+        APP_PORT = '99'
+    }
+
+    stages {
+
+        stage('Checkout Source Code') {
+            steps {
+                checkout scm
+                sh 'git log -1'
+            }
+        }
+
+        stage('Environment Verification') {
+            steps {
+                sh '''
+                    hostname
+                    whoami
+                    java -version
+                    git --version
+                    docker --version
+                    docker info
+                    curl --version
+                '''
+            }
+        }
+
+        stage('Build Docker Image') {
+            steps {
+                sh '''
+                    docker build \
+                    -t ${IMAGE_NAME}:${BUILD_NUMBER} \
+                    ./application
+                '''
+            }
+        }
+
+        stage('Deploy to Test Environment') {
+            steps {
+                sh '''
+                    if docker container inspect "$CONTAINER_NAME" >/dev/null 2>&1; then
+                        docker rm -f "$CONTAINER_NAME"
+                    fi
+
+                    docker run -d \
+                    --name ${CONTAINER_NAME} \
+                    -p ${APP_PORT}:80 \
+                    ${IMAGE_NAME}:${BUILD_NUMBER}
+                '''
+            }
+        }
+
+        stage('Application Health Check') {
+            steps {
+                sh '''
+                    curl --fail \
+                    --retry 5 \
+                    --retry-delay 3 \
+                    --retry-connrefused \
+                    --max-time 10 \
+                    http://localhost:${APP_PORT}/
+                '''
+            }
+        }
+
+        stage('Deployment Verification') {
+            steps {
+                sh '''
+                    docker ps
+                    docker images ${IMAGE_NAME}
+                    docker logs ${CONTAINER_NAME}
+                '''
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'Build and test deployment successful.'
+        }
+
+        failure {
+            echo 'Pipeline failed. Check console output.'
+        }
+
+        always {
+            echo 'Pipeline execution completed.'
+        }
+    }
+}
